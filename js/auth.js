@@ -15,7 +15,7 @@ const Auth = (() => {
     }
   }
 
-  // লগইন
+    // লগইন
   async function login(email, password) {
     const { data, error } = await supabaseClient.auth.signInWithPassword({
       email,
@@ -24,7 +24,13 @@ const Auth = (() => {
     if (error) throw error;
     
     currentUser = data.user;
-    await fetchProfile();
+    await fetchProfile(); // প্রোফাইল আনার চেষ্টা করবে
+    
+    // যদি প্রোফাইল না পাওয়া যায়, তবে ডিফল্ট 'student' ধরে নেবে
+    if (!currentProfile) {
+      currentProfile = { role: 'student' }; 
+    }
+    
     return currentProfile;
   }
 
