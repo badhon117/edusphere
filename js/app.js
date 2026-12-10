@@ -29,7 +29,7 @@
   Router.setBeforeEach(async (path) => {
     const isLoggedIn = Auth.isLoggedIn();
     const profile = Auth.getProfile();
-    const role = profile ? profile.role : 'student'; // 'admin', 'teacher', 'student'
+    const role = profile ? profile.role : 'null'; // 'admin', 'teacher', 'student'
 
     // পাবলিক রুট (লগইন ছাড়াও ঢোকা যাবে)
     const publicRoutes = ['/', '/login', '/signup'];
