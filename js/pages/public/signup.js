@@ -175,6 +175,6 @@ const SignupPage = (() => {
       btn.innerHTML = 'Create Account';
     }
   }
-
+  // handleSubmit শেষ হওয়ার পর এই অংশটুকু বসবে
   return { render };
 })();
