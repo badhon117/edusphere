@@ -146,32 +146,35 @@ const SignupPage = (() => {
   }
 
   async function handleSubmit(e) {
-  e.preventDefault();
-  const name = document.getElementById('fullName').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value;
-  const btn = e.target.querySelector('button[type="submit"]');
+    e.preventDefault();
+    const name = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const btn = e.target.querySelector('button[type="submit"]');
 
-  if (!name || !email || !password) {
-    UI.toast('Please fill in all fields', 'error');
-    return;
-  }
-  if (password.length < 8) {
-    UI.toast('Password must be at least 8 characters', 'error');
-    return;
+    if (!name || !email || !password) {
+      UI.toast('Please fill in all fields', 'error');
+      return;
+    }
+    if (password.length < 8) {
+      UI.toast('Password must be at least 8 characters', 'error');
+      return;
+    }
+
+    try {
+      btn.disabled = true;
+      btn.innerHTML = 'Creating account...';
+      
+      await Auth.signup(email, password, name, selectedRole);
+      UI.toast('Account created! Please check your email to verify.', 'success');
+      Router.navigate('/login');
+
+    } catch (error) {
+      UI.toast(error.message, 'error');
+      btn.disabled = false;
+      btn.innerHTML = 'Create Account';
+    }
   }
 
-  try {
-    btn.disabled = true;
-    btn.innerHTML = 'Creating account...';
-    
-    await Auth.signup(email, password, name, selectedRole);
-    UI.toast('Account created! Please check your email to verify.', 'success');
-    Router.navigate('/login');
-
-  } catch (error) {
-    UI.toast(error.message, 'error');
-    btn.disabled = false;
-    btn.innerHTML = 'Create Account';
-  }
-}
+  return { render };
+})();
