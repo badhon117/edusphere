@@ -149,3 +149,6 @@ const LoginPage = (() => {
     btn.innerHTML = 'Sign In';
   }
 }
+     // handleSubmit শেষ হওয়ার পর এই অংশটুকু বসবে
+  return { render };
+})();
